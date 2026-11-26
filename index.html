@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Say hey to Lisa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Une colonne centree, aux couleurs et a la typo de Telegram : avatar, nom, un bouton plein. */
+  :root {
+    --tg-fond: #ffffff;
+    --tg-section: #ffffff;
+    --tg-texte: #000000;
+    --tg-indice: #707579;
+    --tg-lien: #00488f;
+    --tg-bouton: #40a7e3;
+    --tg-bouton-texte: #ffffff;
+    --tg-separateur: #e6ecf0;
+    --tg-police: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --tg-fond: #17212b;
+      --tg-section: #17212b;
+      --tg-texte: #ffffff;
+      --tg-indice: #708499;
+      --tg-lien: #6ab2f2;
+      --tg-bouton: #5288c1;
+      --tg-bouton-texte: #ffffff;
+      --tg-separateur: #101921;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --tg-fond: #17212b;
+    --tg-section: #17212b;
+    --tg-texte: #ffffff;
+    --tg-indice: #708499;
+    --tg-lien: #6ab2f2;
+    --tg-bouton: #5288c1;
+    --tg-bouton-texte: #ffffff;
+    --tg-separateur: #101921;
+    color-scheme: dark;
+  }
+
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--tg-fond);
+    color: var(--tg-texte);
+    font-family: var(--tg-police);
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 2rem;
+  }
+
+  .bloc {
+    width: 100%;
+    max-width: 24rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .avatar {
+    width: 7rem;
+    height: 7rem;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #ff9eb1 0%, #e9607e 100%);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 2.75rem;
+    font-weight: 500;
+    letter-spacing: .02em;
+    user-select: none;
+  }
+
+  .nom {
+    margin: 1rem 0 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+
+  .statut {
+    margin: .2rem 0 0;
+    font-size: .95rem;
+    color: var(--tg-indice);
+  }
+
+  .bouton {
+    margin-top: 1.75rem;
+    width: 100%;
+    padding: .85rem 1rem;
+    border: 0;
+    border-radius: 10px;
+    background: var(--tg-bouton);
+    color: var(--tg-bouton-texte);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: block;
+    transition: filter .12s ease;
+  }
+  .bouton:hover, .bouton:focus-visible { filter: brightness(1.07); }
+  .bouton:active { filter: brightness(.93); }
+  :focus-visible { outline: 2px solid var(--tg-bouton); outline-offset: 3px; }
+
+  .pied {
+    margin: .9rem 0 0;
+    font-size: .82rem;
+    color: var(--tg-indice);
+  }
+
+  .ref {
+    margin: 1.75rem 0 0;
+    font-size: .68rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--tg-indice);
+    opacity: .5;
+    word-break: break-all;
+  }
+
+  @media (prefers-reduced-motion: reduce) { .bouton { transition: none; } }
+</style>
+</head>
+<body>
+
+
+<main class="bloc">
+  <div class="avatar" aria-hidden="true">L</div>
+
+  <h1 class="nom">Lisa</h1>
+  <p class="statut">online</p>
+
+  <a class="bouton" href="https://t.me/lisa_rd?text=hey">Send Message</a>
+
+  <p class="pied">Opens your chat with Lisa.</p>
+  <p class="ref" id="ref"></p>
+</main>
+
+<script>
+  // Telegram passe ses parametres dans le fragment de l'URL. On lit le code de
+  // parrainage SANS son SDK (aucun script externe a charger), juste pour que le
+  // test soit visible. ⛔ A retirer en production : un lead n'a rien a voir ici.
+  (function () {
+    var sortie = document.getElementById("ref");
+    var code = "";
+    try {
+      var p = new URLSearchParams((location.hash || "").replace(/^#/, ""));
+      code = p.get("tgWebAppStartParam") || "";
+      if (!code) {
+        var m = /start_param=([^&]+)/.exec(decodeURIComponent(p.get("tgWebAppData") || ""));
+        if (m) { code = decodeURIComponent(m[1]); }
+      }
+      if (!code) { code = new URLSearchParams(location.search).get("startapp") || ""; }
+    } catch (e) { code = ""; }
+    sortie.textContent = code ? "ref " + code : "ref absente";
+  })();
+</script>
+
+</body>
+</html>
